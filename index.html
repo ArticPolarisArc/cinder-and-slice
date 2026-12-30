@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cinder &amp; Slice — Fictional Restaurant Demonstration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --burnt-orange: #C24315;
+      --burnt-orange-bright: #DC5421;
+      --cream: #F3EAD8;
+      --cream-light: #FAF5EB;
+      --charcoal: #1A1917;
+      --charcoal-soft: #2A2825;
+      --kraft: #C59B6D;
+      --kraft-dark: #A97F52;
+      --gold: #E5A922;
+      --neon-red: #FF4D2E;
+
+      --border-thick: 3px solid var(--charcoal);
+      --border-thin: 2px solid var(--charcoal);
+      --shadow-hard: 6px 6px 0px var(--charcoal);
+      --shadow-hard-sm: 4px 4px 0px var(--charcoal);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--charcoal);
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+      background-image: radial-gradient(rgba(26, 25, 23, 0.06) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+
+    .font-display {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      letter-spacing: 0.03em;
+      line-height: 0.95;
+    }
+
+    .font-mono {
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Fictional Demonstration Banner */
+    .demo-banner {
+      background-color: var(--gold);
+      color: var(--charcoal);
+      border-bottom: var(--border-thick);
+      padding: 8px 16px;
+      text-align: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Marquee Top Bar */
+    .top-ticker {
+      background-color: var(--charcoal);
+      color: var(--cream);
+      border-bottom: var(--border-thick);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 9px 0;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .ticker-track {
+      display: inline-block;
+      animation: ticker 28s linear infinite;
+    }
+
+    .ticker-track span {
+      margin: 0 22px;
+    }
+
+    .ticker-dot {
+      color: var(--burnt-orange-bright);
+    }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Navigation */
+    header {
+      background-color: var(--cream-light);
+      border-bottom: var(--border-thick);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-stamp {
+      background: var(--burnt-orange);
+      color: var(--cream-light);
+      border: var(--border-thin);
+      box-shadow: 3px 3px 0 var(--charcoal);
+      padding: 5px 12px 3px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.75rem;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      transform: rotate(-1.5deg);
+    }
+
+    .neon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--charcoal);
+      color: var(--cream);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .neon-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--neon-red);
+      box-shadow: 0 0 8px var(--neon-red), 0 0 14px var(--neon-red);
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 22px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      position: relative;
+      padding: 4px 0;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 3px;
+      background: var(--burnt-orange);
+      transition: width 0.2s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: var(--border-thick);
+      box-shadow: var(--shadow-hard-sm);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--charcoal);
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--charcoal);
+    }
+
+    .btn-primary {
+      background: var(--burnt-orange);
+      color: var(--cream-light);
+    }
+
+    .btn-primary:hover {
+      background: var(--burnt-orange-bright);
+    }
+
+    .btn-secondary {
+      background: var(--cream-light);
+      color: var(--charcoal);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 56px 0 68px;
+      border-bottom: var(--border-thick);
+      background:
+        linear-gradient(135deg, rgba(194, 67, 21, 0.07) 25%, transparent 25%) -20px 0,
+        linear-gradient(225deg, rgba(194, 67, 21, 0.07) 25%, transparent 25%) -20px 0;
+      background-size: 40px 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: var(--charcoal);
+      color: var(--cream);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 12px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.6rem, 7.5vw, 5.8rem);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 .highlight {
+      color: var(--burnt-orange);
+      display: inline-block;
+    }
+
+    .hero-lead {
+      font-size: 1.15rem;
+      max-width: 540px;
+      margin-bottom: 28px;
+      color: var(--charcoal-soft);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .hero-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding-top: 18px;
+      border-top: 2px dashed var(--charcoal);
+    }
+
+    /* Kraft Box & Mascot Card */
+    .kraft-box-wrapper {
+      position: relative;
+    }
+
+    .kraft-box {
+      background-color: var(--kraft);
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(26, 25, 23, 0.03) 0px,
+          rgba(26, 25, 23, 0.03) 2px,
+          transparent 2px,
+          transparent 9px
+        );
+      border: var(--border-thick);
+      box-shadow: var(--shadow-hard);
+      padding: 26px 24px 22px;
+      text-align: center;
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+
+    .kraft-box::before {
+      content: "UNBLEACHED KRAFT • INK STAMPED";
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      opacity: 0.72;
+    }
+
+    .box-corner-tag {
+      position: absolute;
+      top: -14px;
+      right: -12px;
+      background: var(--burnt-orange);
+      color: var(--cream-light);
+      border: var(--border-thin);
+      box-shadow: 3px 3px 0 var(--charcoal);
+      padding: 6px 12px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      transform: rotate(4deg);
+    }
+
+    .mascot-svg {
+      width: 100%;
+      max-width: 245px;
+      height: auto;
+      margin: 18px auto 8px;
+      display: block;
+      filter: drop-shadow(2px 2px 0px rgba(26, 25, 23, 0.15));
+    }
+
+    .stamp-caption {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.7rem;
+      letter-spacing: 0.06em;
+      color: var(--charcoal);
+      border-top: 2px solid var(--charcoal);
+      border-bottom: 2px solid var(--charcoal);
+      padding: 4px 0;
+      margin: 8px 0 14px;
+    }
+
+    .lid-result {
+      min-height: 62px;
+      background: var(--cream-light);
+      border: var(--border-thin);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .lid-result.winner {
+      background: var(--charcoal);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* Section Commons */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 36px;
+      padding-bottom: 16px;
+      border-bottom: var(--border-thick);
+    }
+
+    .section-eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--burnt-orange);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 3.6rem);
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+
+    .section-note {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.85rem;
+      max-width: 340px;
+    }
+
+    /* Menu Section */
+    .menu-section {
+      background-color: var(--cream-light);
+      border-bottom: var(--border-thick);
+    }
+
+    .menu-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 0.95fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .menu-card {
+      background: var(--cream);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-hard-sm);
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      transition: transform 0.15s ease;
+    }
+
+    .menu-card:hover {
+      transform: translate(-2px, -2px);
+    }
+
+    .menu-tag {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      background: var(--charcoal);
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+
+    .menu-tag.orange {
+      background: var(--burnt-orange);
+      color: var(--cream-light);
+    }
+
+    .menu-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .menu-card p {
+      font-size: 0.97rem;
+      color: var(--charcoal-soft);
+      max-width: 480px;
+    }
+
+    .menu-right {
+      text-align: right;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .menu-price {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .add-btn {
+      background: var(--cream-light);
+      color: var(--charcoal);
+      border: var(--border-thin);
+      padding: 6px 12px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--charcoal);
+    }
+
+    .add-btn:hover {
+      background: var(--burnt-orange);
+      color: var(--cream-light);
+    }
+
+    /* Counter Order Slip */
+    .ticket-slip {
+      background: #FFFDF7;
+      border: var(--border-thick);
+      box-shadow: var(--shadow-hard);
+      padding: 24px 22px;
+      font-family: 'IBM Plex Mono', monospace;
+      position: sticky;
+      top: 94px;
+    }
+
+    .ticket-header {
+      text-align: center;
+      border-bottom: 2px dashed var(--charcoal);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .ticket-header h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.85rem;
+      letter-spacing: 0.05em;
+    }
+
+    .ticket-items {
+      list-style: none;
+      margin-bottom: 16px;
+      min-height: 90px;
+    }
+
+    .ticket-items li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      padding: 6px 0;
+      border-bottom: 1px dotted rgba(26, 25, 23, 0.25);
+    }
+
+    .ticket-remove {
+      background: none;
+      border: none;
+      color: var(--burnt-orange);
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 8px;
+      font-family: inherit;
+    }
+
+    .ticket-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1rem;
+      padding-top: 12px;
+      border-top: 2px solid var(--charcoal);
+      margin-bottom: 14px;
+    }
+
+    .ticket-disclaimer {
+      font-size: 0.74rem;
+      line-height: 1.45;
+      background: var(--cream);
+      border: 1.5px solid var(--charcoal);
+      padding: 10px;
+      margin-bottom: 14px;
+    }
+
+    /* Story & Vibe Section */
+    .story-section {
+      background-color: var(--charcoal);
+      color: var(--cream);
+      border-bottom: var(--border-thick);
+    }
+
+    .story-section .section-header {
+      border-bottom-color: rgba(243, 234, 216, 0.28);
+    }
+
+    .story-section .section-eyebrow {
+      color: var(--burnt-orange-bright);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    .story-copy p {
+      font-size: 1.08rem;
+      margin-bottom: 18px;
+      color: rgba(243, 234, 216, 0.9);
+    }
+
+    .story-copy strong {
+      color: var(--cream-light);
+    }
+
+    .vibe-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .vibe-card {
+      background: var(--charcoal-soft);
+      border: 2px solid var(--cream);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .vibe-card.orange-card {
+      background: var(--burnt-orange);
+      border-color: var(--cream-light);
+      color: var(--cream-light);
+    }
+
+    .vibe-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.6rem;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .vibe-card h4 {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .vibe-card p {
+      font-size: 0.86rem;
+      opacity: 0.92;
+    }
+
+    /* Gold Star Banner */
+    .gold-star-section {
+      background: var(--burnt-orange);
+      color: var(--cream-light);
+      border-bottom: var(--border-thick);
+    }
+
+    .gold-star-banner {
+      background: var(--kraft);
+      color: var(--charcoal);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-hard);
+      padding: 36px 32px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .star-badge {
+      width: 112px;
+      height: 112px;
+      background: var(--charcoal);
+      border: var(--border-thick);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: var(--gold);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      transform: rotate(-5deg);
+      box-shadow: 4px 4px 0 rgba(26, 25, 23, 0.35);
+    }
+
+    .gold-star-banner h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .gold-star-banner p {
+      font-size: 1.04rem;
+      max-width: 680px;
+    }
+
+    /* Location & Hours */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .visit-box {
+      background: var(--cream-light);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-hard-sm);
+      padding: 24px;
+    }
+
+    .visit-box h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+      border-bottom: 2px solid var(--charcoal);
+      padding-bottom: 6px;
+    }
+
+    .visit-list {
+      list-style: none;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.86rem;
+    }
+
+    .visit-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(26, 25, 23, 0.25);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--charcoal);
+      color: var(--cream);
+      padding: 34px 0;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.82rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-credit {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .hero-grid,
+      .menu-layout,
+      .story-grid,
+      .visit-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ticket-slip {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      nav {
+        display: none;
+      }
+
+      .vibe-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .gold-star-banner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+      }
+
+      .menu-card {
+        flex-direction: column;
+      }
+
+      .menu-right {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fictional Demonstration Notice -->
+  <div class="demo-banner" role="note">
+    Fictional Restaurant Demonstration — Cinder &amp; Slice is a concept site &amp; not a real business.
+  </div>
+
+  <!-- Top Scrolling Ticker -->
+  <div class="top-ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>BLISTERED CRUSTS • COLD SODAS • LATE NIGHTS</span>
+      <span class="ticker-dot">★</span>
+      <span>12 SEATS NEXT TO SUDS &amp; SPIN LAUNDROMAT</span>
+      <span class="ticker-dot">★</span>
+      <span>72-HR COLD-FERMENTED SOURDOUGH</span>
+      <span class="ticker-dot">★</span>
+      <span>NO DELIVERY APPS — JUST TWO BEAT-UP HATCHBACKS</span>
+      <span class="ticker-dot">★</span>
+      <span>BLISTERED CRUSTS • COLD SODAS • LATE NIGHTS</span>
+      <span class="ticker-dot">★</span>
+      <span>12 SEATS NEXT TO SUDS &amp; SPIN LAUNDROMAT</span>
+      <span class="ticker-dot">★</span>
+      <span>72-HR COLD-FERMENTED SOURDOUGH</span>
+      <span class="ticker-dot">★</span>
+      <span>NO DELIVERY APPS — JUST TWO BEAT-UP HATCHBACKS</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-inner">
+      <div class="brand-lockup">
+        <a href="#" class="brand-stamp">Cinder &amp; Slice</a>
+        <div class="neon-pill">
+          <span class="neon-dot"></span>
+          <span>Deck Oven Hot</span>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#story">Backstory</a></li>
+          <li><a href="#gold-star">The Box Hook</a></li>
+          <li><a href="#visit">Walk Up</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-kicker">Fictional Demo • Est. 2019 • 12 Mismatched Seats</span>
+        <h1>
+          Blistered Crusts.<br />
+          Cold Sodas.<br />
+          <span class="highlight">Late Nights.</span>
+        </h1>
+        <p class="hero-lead">
+          Tucked right next to the laundromat under the buzz of neon beer signs.
+          We pull 72-hour sourdough pies out of a beat-up secondhand deck oven
+          until the dough runs out or the streetlamps click off.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary">See Tonight's 4 Things</a>
+          <a href="#visit" class="btn btn-secondary">Find the Laundromat</a>
+        </div>
+
+        <div class="hero-specs">
+          <span>[ 12 Vinyl Booth Seats ]</span>
+          <span>[ Board Games by the Register ]</span>
+          <span>[ Zero Third-Party Apps ]</span>
+        </div>
+      </div>
+
+      <!-- Kraft Box & Mascot Card -->
+      <div class="kraft-box-wrapper">
+        <div class="box-corner-tag">1 in 10 Wins</div>
+        <div class="kraft-box">
+          <!-- Grumpy Melting Pizza Slice Wearing High-Top Sneakers (Ink Stamp SVG) -->
+          <svg class="mascot-svg" viewBox="0 0 240 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grumpy melting pizza slice mascot wearing high-top sneakers">
+            <ellipse cx="120" cy="236" rx="68" ry="6" fill="#1A1917" opacity="0.22"/>
+
+            <!-- Left Leg & High-Top Sneaker -->
+            <path d="M92 168 L84 205" stroke="#1A1917" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M62 204 L94 202 L96 226 L56 226 C52 226 52 214 62 210 Z" fill="#1A1917"/>
+            <path d="M56 226 L96 226 L96 232 L54 232 Z" fill="#F3EAD8" stroke="#1A1917" stroke-width="3"/>
+            <line x1="78" y1="205" x2="88" y2="207" stroke="#F3EAD8" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="75" y1="212" x2="86" y2="214" stroke="#F3EAD8" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- Right Leg & High-Top Sneaker -->
+            <path d="M146 164 L154 205" stroke="#1A1917" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M144 202 L176 204 C186 210 186 226 182 226 L142 226 Z" fill="#1A1917"/>
+            <path d="M142 226 L184 226 L184 232 L142 232 Z" fill="#F3EAD8" stroke="#1A1917" stroke-width="3"/>
+            <line x1="150" y1="207" x2="160" y2="205" stroke="#F3EAD8" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="152" y1="214" x2="163" y2="212" stroke="#F3EAD8" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- Pizza Crust -->
+            <path d="M40 52 C68 30, 172 30, 200 52 C208 58, 204 72, 192 70 C156 54, 84 54, 48 70 C36 72, 32 58, 40 52 Z" fill="#1A1917"/>
+            <ellipse cx="75" cy="48" rx="7" ry="3.5" fill="#C59B6D"/>
+            <ellipse cx="138" cy="44" rx="9" ry="4" fill="#C59B6D"/>
+            <ellipse cx="174" cy="51" rx="5" ry="3" fill="#C59B6D"/>
+
+            <!-- Melting Slice Body -->
+            <path d="M48 68 L192 68 L178 122 C174 138, 172 152, 166 154 C160 156, 158 140, 153 142 C148 144, 146 170, 138 172 C131 173, 128 156, 121 158 C114 160, 114 188, 106 189 C98 189, 98 158, 90 155 C82 152, 78 168, 71 166 C64 164, 66 142, 61 132 Z" fill="#C59B6D" stroke="#1A1917" stroke-width="5.5" stroke-linejoin="round"/>
+
+            <!-- Dripping Cheese Blob Accents -->
+            <circle cx="106" cy="197" r="4.5" fill="#1A1917"/>
+            <circle cx="138" cy="180" r="3.5" fill="#1A1917"/>
+
+            <!-- Pepperoni Slices -->
+            <circle cx="78" cy="86" r="11" fill="#1A1917"/>
+            <circle cx="160" cy="94" r="10" fill="#1A1917"/>
+            <circle cx="122" cy="138" r="11" fill="#1A1917"/>
+            <circle cx="76" cy="84" r="2" fill="#C59B6D"/>
+            <circle cx="162" cy="92" r="2" fill="#C59B6D"/>
+            <circle cx="120" cy="136" r="2" fill="#C59B6D"/>
+
+            <!-- Grumpy Face -->
+            <path d="M90 92 L112 101" stroke="#1A1917" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M148 92 L126 101" stroke="#1A1917" stroke-width="5.5" stroke-linecap="round"/>
+            <ellipse cx="102" cy="106" rx="6" ry="5" fill="#1A1917"/>
+            <ellipse cx="136" cy="106" rx="6" ry="5" fill="#1A1917"/>
+            <circle cx="100" cy="105" r="1.8" fill="#C59B6D"/>
+            <circle cx="134" cy="105" r="1.8" fill="#C59B6D"/>
+            <path d="M104 124 C112 116, 128 116, 135 124" stroke="#1A1917" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M98 122 L102 126" stroke="#1A1917" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+
+          <div class="stamp-caption">CINDER &amp; SLICE</div>
+
+          <div id="lidResult" class="lid-result" aria-live="polite">
+            <span>Box #1 sitting on the counter.</span>
+            <strong>Click below to check under the lid.</strong>
+          </div>
+
+          <button id="checkLidBtn" class="btn btn-primary" style="width: 100%;" type="button">
+            Lift the Pizza Box Lid
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" class="menu-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">What's on the Menu?</p>
+          <h2 class="section-title">Small Menu. Fast Oven.</h2>
+        </div>
+        <p class="section-note">
+          Kept tight so Leo &amp; Sam can clear the ticket rail during the Friday night rush. All pies are 16" sourdough.
+        </p>
+      </div>
+
+      <div class="menu-layout">
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div>
+              <span class="menu-tag">House Standard</span>
+              <h3>The Classic Red</h3>
+              <p>
+                Crushed Jersey tomatoes, whole-milk low-moisture mozzarella, aged provolone, and dried oregano.
+              </p>
+            </div>
+            <div class="menu-right">
+              <span class="menu-price">$19</span>
+              <button class="add-btn" type="button" data-item="The Classic Red" data-price="19">+ Add</button>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div>
+              <span class="menu-tag orange">Friday Favorite</span>
+              <h3>The Bee Sting</h3>
+              <p>
+                Spicy soppressata, pickled jalapeños, mozzarella, and a heavy drizzle of wildflower hot honey.
+              </p>
+            </div>
+            <div class="menu-right">
+              <span class="menu-price">$23</span>
+              <button class="add-btn" type="button" data-item="The Bee Sting" data-price="23">+ Add</button>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div>
+              <span class="menu-tag">No Red Sauce</span>
+              <h3>The White Noise</h3>
+              <p>
+                Whipped ricotta, roasted garlic cloves, charred broccolini, black pepper, and lemon zest.
+              </p>
+            </div>
+            <div class="menu-right">
+              <span class="menu-price">$22</span>
+              <button class="add-btn" type="button" data-item="The White Noise" data-price="22">+ Add</button>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div>
+              <span class="menu-tag orange">Ordered by the Pint</span>
+              <h3>The House Dip</h3>
+              <p>
+                A 4-ounce cup of roasted garlic and buttermilk ranch. Grab one for your crusts—or three.
+              </p>
+            </div>
+            <div class="menu-right">
+              <span class="menu-price">$3</span>
+              <button class="add-btn" type="button" data-item="The House Dip (4oz)" data-price="3">+ Add</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Walk-Up / Hatchback Order Slip -->
+        <aside class="ticket-slip" aria-label="Counter order scratchpad">
+          <div class="ticket-header">
+            <h3>Counter Scratchpad</h3>
+            <small>Demo only • Fictional line (555) 019-7248</small>
+          </div>
+
+          <ul id="ticketList" class="ticket-items">
+            <li style="justify-content: center; opacity: 0.6; border: none; padding-top: 24px;">
+              Add a pie or dip to tally your walk-up order.
+            </li>
+          </ul>
+
+          <div class="ticket-total">
+            <span>TOTAL</span>
+            <span id="ticketTotal">$0</span>
+          </div>
+
+          <div class="ticket-disclaimer">
+            <strong>NO THIRD-PARTY APPS:</strong> We don't pay middlemen 30% to let your crust steam in a backpack.
+            Walk up to the window or catch our two beat-up hatchbacks.
+          </div>
+
+          <button id="clearTicketBtn" class="btn btn-secondary" style="width: 100%; padding: 10px;" type="button">
+            Rip Up Ticket
+          </button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Backstory & Vibe -->
+  <section id="story" class="story-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">The Backstory</p>
+          <h2 class="section-title">Two Line Cooks. One Deck Oven.</h2>
+        </div>
+        <p class="section-note" style="color: rgba(243,234,216,0.75);">
+          Started in 2019 with burnt knuckles and a stubborn starter.
+        </p>
+      </div>
+
+      <div class="story-grid">
+        <div class="story-copy">
+          <p>
+            <strong>Leo and Sam</strong> walked off their last fine-dining line shift in 2019, pooled their savings, and bought a beat-up secondhand deck oven that barely fit through the doorway of a narrow storefront next to the laundromat.
+          </p>
+          <p>
+            They spent six months dialing in a <strong>72-hour cold-fermented sourdough crust</strong>—chewy inside, leopard-spotted and blistered on the bottom—and swore off bloated menus and third-party delivery apps forever.
+          </p>
+          <p>
+            If you want delivery inside town limits, it arrives hot in the passenger seat of one of <strong>two beat-up hatchbacks</strong> driven by loyal regulars who get paid in cash and leftover slices.
+          </p>
+        </div>
+
+        <div class="vibe-cards">
+          <div class="vibe-card orange-card">
+            <div class="vibe-num">12</div>
+            <div>
+              <h4>Seats Total</h4>
+              <p>Mismatched vinyl booths squeezed tight under neon beer signs in the window.</p>
+            </div>
+          </div>
+
+          <div class="vibe-card">
+            <div class="vibe-num">72 HR</div>
+            <div>
+              <h4>Cold Ferment</h4>
+              <p>Sourdough crust stretched by hand and baked straight on blistering stone.</p>
+            </div>
+          </div>
+
+          <div class="vibe-card">
+            <div class="vibe-num">0%</div>
+            <div>
+              <h4>Delivery Apps</h4>
+              <p>Walk-up counter, phone orders, and two loyal hatchbacks only.</p>
+            </div>
+          </div>
+
+          <div class="vibe-card">
+            <div class="vibe-num">GAMES</div>
+            <div>
+              <h4>By The Register</h4>
+              <p>A grease-stained stack of board games while you wait on your wash cycle.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gold Star Hook -->
+  <section id="gold-star" class="gold-star-section">
+    <div class="container">
+      <div class="gold-star-banner">
+        <div class="star-badge" aria-hidden="true">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+          </svg>
+          <span>Every 10th</span>
+        </div>
+        <div>
+          <h2>Check Under the Grease-Stained Lid.</h2>
+          <p>
+            Every pizza leaves the counter in unbleached kraft cardboard stamped with our grumpy, sneaker-wearing slice.
+            <strong>Every 10th pizza box has a gold star stamped under the lid.</strong>
+            Bring the greasy lid back to the counter—no receipt needed—and we'll hand you a free large pie.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location & Hours -->
+  <section id="visit">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">Walk Up &amp; Hang Out</p>
+          <h2 class="section-title">Next to the Laundromat.</h2>
+        </div>
+        <p class="section-note">
+          Follow the neon beer signs and the smell of charred garlic. (Sample details for demonstration.)
+        </p>
+      </div>
+
+      <div class="visit-grid">
+        <div class="visit-box">
+          <h3>Hours</h3>
+          <ul class="visit-list">
+            <li><span>Mon – Tue</span><span>Closed (Dough Prep)</span></li>
+            <li><span>Wed – Thu</span><span>5 PM – 12 AM</span></li>
+            <li><span>Fri – Sat</span><span>5 PM – 2 AM</span></li>
+            <li><span>Sunday</span><span>4 PM – 11 PM</span></li>
+          </ul>
+        </div>
+
+        <div class="visit-box">
+          <h3>The Spot</h3>
+          <ul class="visit-list">
+            <li><span>Address</span><span>214 Elm St (Demo)</span></li>
+            <li><span>Landmark</span><span>Next to Suds &amp; Spin</span></li>
+            <li><span>Seating</span><span>12 Vinyl Booth Spots</span></li>
+            <li><span>Sodas</span><span>Ice-Cold Glass Bottles</span></li>
+          </ul>
+        </div>
+
+        <div class="visit-box">
+          <h3>Hatchback Dispatch</h3>
+          <ul class="visit-list">
+            <li><span>Counter Line</span><span>(555) 019-7248</span></li>
+            <li><span>Range</span><span>Campus &amp; 2 Miles Out</span></li>
+            <li><span>Drivers</span><span>Regulars, Not Apps</span></li>
+            <li><span>Payment</span><span>Cash / Card at Door</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>CINDER &amp; SLICE</strong> — Fictional Restaurant Demonstration. Blistered crusts, cold sodas, late nights.
+      </div>
+      <div class="footer-credit">
+        Designed by Artic Polaris Arc.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const checkLidBtn = document.getElementById('checkLidBtn');
+    const lidResult = document.getElementById('lidResult');
+    let boxCount = 1;
+
+    checkLidBtn.addEventListener('click', () => {
+      boxCount++;
+      const isWinner = boxCount % 10 === 0;
+
+      if (isWinner) {
+        lidResult.classList.add('winner');
+        lidResult.innerHTML = `
+          <span>★ GOLD STAR UNDER LID #${boxCount}! ★</span>
+          <strong>Bring this greasy lid back for a FREE large pie.</strong>
+        `;
+      } else {
+        lidResult.classList.remove('winner');
+        const remaining = 10 - (boxCount % 10);
+        lidResult.innerHTML = `
+          <span>Box #${boxCount}: Just grease stains &amp; steam.</span>
+          <strong>${remaining} more ${remaining === 1 ? 'box' : 'boxes'} until the Gold Star.</strong>
+        `;
+      }
+    });
+
+    const ticketItems = [];
+    const ticketListEl = document.getElementById('ticketList');
+    const ticketTotalEl = document.getElementById('ticketTotal');
+    const clearTicketBtn = document.getElementById('clearTicketBtn');
+
+    function renderTicket() {
+      if (ticketItems.length === 0) {
+        ticketListEl.innerHTML = `
+          <li style="justify-content: center; opacity: 0.6; border: none; padding-top: 24px;">
+            Add a pie or dip to tally your walk-up order.
+          </li>
+        `;
+        ticketTotalEl.textContent = '$0';
+        return;
+      }
+
+      let total = 0;
+      ticketListEl.innerHTML = ticketItems
+        .map((entry, idx) => {
+          total += entry.price;
+          return `
+            <li>
+              <span>${entry.name}</span>
+              <span>
+                $${entry.price}
+                <button class="ticket-remove" type="button" aria-label="Remove ${entry.name}" onclick="removeTicketItem(${idx})">×</button>
+              </span>
+            </li>
+          `;
+        })
+        .join('');
+
+      ticketTotalEl.textContent = `$${total}`;
+    }
+
+    window.removeTicketItem = function(index) {
+      ticketItems.splice(index, 1);
+      renderTicket();
+    };
+
+    document.querySelectorAll('.add-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ticketItems.push({
+          name: btn.dataset.item,
+          price: Number(btn.dataset.price)
+        });
+        renderTicket();
+      });
+    });
+
+    clearTicketBtn.addEventListener('click', () => {
+      ticketItems.length = 0;
+      renderTicket();
+    });
+  </script>
+</body>
+</html>
